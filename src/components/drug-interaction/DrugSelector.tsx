@@ -266,11 +266,11 @@ export function DrugSelector({ selectedDrugs, onDrugSelect }: DrugSelectorProps)
       <div className="space-y-2 relative" ref={dropdownRef}>
         <div className="flex items-center gap-2">
           <div className="relative flex-1">
-            <Input
+          <Input
               ref={inputRef}
-              type="text"
+            type="text"
               placeholder="Type medication name..."
-              value={searchTerm}
+            value={searchTerm}
               onChange={e => setSearchTerm(e.target.value)}
               onFocus={handleFocus}
               className="pl-10"
@@ -351,7 +351,7 @@ export function DrugSelector({ selectedDrugs, onDrugSelect }: DrugSelectorProps)
             </Tooltip>
           </TooltipProvider>
         </div>
-        
+
         {/* Voice input modal */}
         {isVoiceInputActive && (
           <div className="mt-2 p-4 border rounded-lg bg-white shadow-md">
@@ -391,16 +391,16 @@ export function DrugSelector({ selectedDrugs, onDrugSelect }: DrugSelectorProps)
               Search Results ({filteredDrugs.length})
             </div>
             <ul className="py-1 text-sm">
-              {filteredDrugs.map(drug => (
+            {filteredDrugs.map(drug => (
                 <li 
-                  key={drug.id}
+                key={drug.id}
                   className="px-3 py-2 hover:bg-gray-100 cursor-pointer flex items-center justify-between"
-                  onClick={() => handleDrugSelect(drug.id)}
-                >
+                onClick={() => handleDrugSelect(drug.id)}
+              >
                   <div className="flex items-center gap-2">
                     <Pill className="h-4 w-4 text-blue-500" />
-                    <span>{drug.name}</span>
-                  </div>
+                <span>{drug.name}</span>
+              </div>
                   {suggestedDrugs.some(d => d.id === drug.id) && (
                     <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-200">
                       <AlertTriangle className="h-3 w-3 mr-1" />
@@ -413,23 +413,23 @@ export function DrugSelector({ selectedDrugs, onDrugSelect }: DrugSelectorProps)
           </div>
         )}
       </div>
-      
+
       {/* Display selected drugs */}
       <div>
         <div className="text-sm font-medium text-gray-700 mb-2">Selected Medications:</div>
         {selectedDrugs.length > 0 ? (
-          <div className="flex flex-wrap gap-2">
-            {selectedDrugs.map(drugId => (
+      <div className="flex flex-wrap gap-2">
+        {selectedDrugs.map(drugId => (
               <Badge key={drugId} variant="secondary" className="px-3 py-1">
                 <Pill className="h-4 w-4 mr-1.5" />
                 {getDrugNameById(drugId)}
-                <button
+            <button
                   type="button"
-                  onClick={() => handleRemoveDrug(drugId)}
+              onClick={() => handleRemoveDrug(drugId)}
                   className="ml-1.5 text-gray-500 hover:text-gray-700"
-                >
-                  <X className="h-3 w-3" />
-                </button>
+            >
+              <X className="h-3 w-3" />
+            </button>
               </Badge>
             ))}
           </div>
@@ -439,7 +439,7 @@ export function DrugSelector({ selectedDrugs, onDrugSelect }: DrugSelectorProps)
           </div>
         )}
       </div>
-      
+
       {/* Display suggested drugs (if any) */}
       {suggestedDrugs.length > 0 && (
         <div>
@@ -502,7 +502,7 @@ export function DrugSelector({ selectedDrugs, onDrugSelect }: DrugSelectorProps)
           <div className="flex flex-wrap gap-2">
             {recentlyViewedDrugs.map(drug => (
               <Badge 
-                key={drug.id} 
+                key={drug.id}
                 variant="outline" 
                 className="bg-gray-50 hover:bg-purple-50 cursor-pointer transition-colors"
                 onClick={() => handleDrugSelect(drug.id)}
